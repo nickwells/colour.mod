@@ -155,7 +155,7 @@ func parseNDigitColour(
 	// whole string and the remaining parts, of which there should be 3, are
 	// expected to be the hex digits for the Red, Green and Blue components
 	// respectively. Note that there is no Alpha value
-	parts := re.FindStringSubmatch((s))
+	parts := re.FindStringSubmatch(s)
 	if len(parts) == 0 {
 		return rgba{}, errors.New(errIntro)
 	}
