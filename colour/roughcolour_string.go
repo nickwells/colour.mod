@@ -25,8 +25,9 @@ const _RoughColour_name = "RedGreenBlueCyanMagentaYellowBlackGreyWhiteOther"
 var _RoughColour_index = [...]uint8{0, 3, 8, 12, 16, 23, 29, 34, 38, 43, 48}
 
 func (i RoughColour) String() string {
-	if i < 0 || i >= RoughColour(len(_RoughColour_index)-1) {
+	idx := int(i) - 0
+	if i < 0 || idx >= len(_RoughColour_index)-1 {
 		return "RoughColour(" + strconv.FormatInt(int64(i), 10) + ")"
 	}
-	return _RoughColour_name[_RoughColour_index[i]:_RoughColour_index[i+1]]
+	return _RoughColour_name[_RoughColour_index[idx]:_RoughColour_index[idx+1]]
 }
