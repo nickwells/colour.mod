@@ -174,3 +174,29 @@ func Contrast(c color.RGBA) color.RGBA { //nolint:misspell
 
 	return hsl.ToRGBA()
 }
+
+// ContrastRatio returns the ratio of the relative luminances of the two
+// colours according to the formula (RLa + 0.05) / (RLb + 0.05) where RLa is
+// the relative luminance of the lighter of the two colours and RLb is that
+// of the darker. Note that 1.0 >= RLa >= RLb >= 0.0; this means that the
+// contrast ratio ranges between 1.0 and 21.0.
+//
+// The Web Content Accessability Guidelines (WCAG) gives recommendations for
+// minimum contrast ratios. WCAG 2.0, level AA requires a ratio of at least
+// 4.5:1 for normal text and 3:1 for large text. Level AAA requires 7:1 for
+// normal text and 4.5:1 for large text. Large text is defined as bold, 14
+// point or larger or 18 point (non-bold) or larger.
+func ContrastRatio(c1, c2 color.RGBA) float64 { //nolint:misspell
+	rl1 := RelativeLuminance(c1)
+	rl2 := RelativeLuminance(c2)
+
+	if rl1 < rl2 {
+		rl1, rl2 = rl2, rl1
+	}
+
+	// zeroProtector is an arbitrary value (given in the standard) which
+	// protects us from dividing by zero.
+	const zeroProtector = 0.05
+
+	return (rl1 + zeroProtector) / (rl2 + zeroProtector)
+}
