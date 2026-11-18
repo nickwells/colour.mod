@@ -12,6 +12,7 @@ func colourPartDiff(exp, act uint8) string {
 	if exp == act {
 		return "    "
 	}
+
 	diff := int(exp) - int(act)
 	if diff < 0 {
 		diff *= -1
@@ -45,7 +46,7 @@ func reportRGBADiff(t testhelper.TI,
 
 // rgbEquals returns true if the R, G and B parts of the two colours are the
 // same. It ignores differences in the Alpha values
-func rgbEquals(act, exp color.RGBA) bool {
+func rgbEquals(act, exp color.RGBA) bool { //nolint:misspell
 	return act.R == exp.R &&
 		act.G == exp.G &&
 		act.B == exp.B

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"image/color" //nolint:misspell
 	"maps"
+	"math"
 	"regexp"
 	"slices"
 	"strings"
@@ -15,46 +16,53 @@ import (
 const (
 	familyColourAllowedValue = "a family name, a colon (:) and a colour name"
 	colourNameAllowedValue   = "a colour name"
+
+	maxCVal = math.MaxUint8
 )
 
 // Black returns a black RGBA value
-func Black() color.RGBA {
-	return color.RGBA{A: 0xff}
+func Black() color.RGBA { //nolint:misspell
+	return color.RGBA{A: maxCVal} //nolint:misspell
 }
 
 // White returns a white RGBA value
-func White() color.RGBA {
-	return color.RGBA{R: 0xff, G: 0xff, B: 0xff, A: 0xff}
+func White() color.RGBA { //nolint:misspell
+	return color.RGBA{ //nolint:misspell
+		R: maxCVal,
+		G: maxCVal,
+		B: maxCVal,
+		A: maxCVal,
+	}
 }
 
 // Red returns a red RGBA value
-func Red() color.RGBA {
-	return color.RGBA{R: 0xff, A: 0xff}
+func Red() color.RGBA { //nolint:misspell
+	return color.RGBA{R: maxCVal, A: maxCVal} //nolint:misspell
 }
 
 // Green returns a green RGBA value
-func Green() color.RGBA {
-	return color.RGBA{G: 0xff, A: 0xff}
+func Green() color.RGBA { //nolint:misspell
+	return color.RGBA{G: maxCVal, A: maxCVal} //nolint:misspell
 }
 
 // Blue returns a blue RGBA value
-func Blue() color.RGBA {
-	return color.RGBA{B: 0xff, A: 0xff}
+func Blue() color.RGBA { //nolint:misspell
+	return color.RGBA{B: maxCVal, A: maxCVal} //nolint:misspell
 }
 
 // Cyan returns a cyan RGBA value
-func Cyan() color.RGBA {
-	return color.RGBA{G: 0xff, B: 0xff, A: 0xff}
+func Cyan() color.RGBA { //nolint:misspell
+	return color.RGBA{G: maxCVal, B: maxCVal, A: maxCVal} //nolint:misspell
 }
 
 // Magenta returns a magenta RGBA value
-func Magenta() color.RGBA {
-	return color.RGBA{R: 0xff, B: 0xff, A: 0xff}
+func Magenta() color.RGBA { //nolint:misspell
+	return color.RGBA{R: maxCVal, B: maxCVal, A: maxCVal} //nolint:misspell
 }
 
 // Yellow returns a yellow RGBA value
-func Yellow() color.RGBA {
-	return color.RGBA{R: 0xff, G: 0xff, A: 0xff}
+func Yellow() color.RGBA { //nolint:misspell
+	return color.RGBA{R: maxCVal, G: maxCVal, A: maxCVal} //nolint:misspell
 }
 
 // NamedColourAllowedValues returns a string describing the values which can

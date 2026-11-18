@@ -1,7 +1,7 @@
 package colour_test
 
 import (
-	"image/color"
+	"image/color" //nolint:misspell
 	"testing"
 
 	"github.com/nickwells/colour.mod/v2/colour"
