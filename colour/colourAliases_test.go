@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestGenerateAltSpellings(t *testing.T) {
@@ -131,7 +131,7 @@ func TestGenerateAltSpellings(t *testing.T) {
 			slices.Sort(results)
 			slices.Sort(tc.expResults)
 
-			testhelper.DiffStringSlice(t,
+			testhelper.DiffSliceString(t,
 				tc.IDStr(), "AltSpellings",
 				results, tc.expResults)
 		})
@@ -477,7 +477,7 @@ func TestStripAliasesOf(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.Name, func(t *testing.T) {
 			actNames := stripAliasesOf(tc.s, tc.names)
-			if testhelper.DiffStringSlice(t,
+			if testhelper.DiffSliceString(t,
 				tc.IDStr(), "stripped names",
 				actNames, tc.expNames) {
 				t.Log("\t:   actual:", actNames)
@@ -529,7 +529,7 @@ func TestStripAliases(t *testing.T) {
 		t.Run(tc.Name, func(t *testing.T) {
 			actNames := StripAliases(tc.names)
 
-			if testhelper.DiffStringSlice(t,
+			if testhelper.DiffSliceString(t,
 				tc.IDStr(), "stripped list",
 				actNames, tc.expNames) {
 				t.Log("\t:   actual names:", actNames)

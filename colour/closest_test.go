@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestDistSquared(t *testing.T) {
@@ -188,17 +188,8 @@ func TestClosestWithin(t *testing.T) {
 			if err == nil {
 				slices.SortFunc(actFCs, FamilyColourCompare)
 
-				dvErr := testhelper.DiffVals(actFCs, tc.expFCs)
-				if dvErr != nil {
-					t.Log(tc.IDStr())
-					t.Log("\t: unexpected results:")
-
-					for _, fc := range actFCs {
-						t.Logf("\t:   %#v", fc)
-					}
-
-					t.Error("\t:", dvErr)
-				}
+				testhelper.DiffAnyVal(t, tc.IDStr(), "family colour",
+					actFCs, tc.expFCs)
 			}
 		})
 	}
@@ -317,17 +308,8 @@ func TestClosestN(t *testing.T) {
 			if err == nil {
 				slices.SortFunc(actFCs, FamilyColourCompare)
 
-				dvErr := testhelper.DiffVals(actFCs, tc.expFCs)
-				if dvErr != nil {
-					t.Log(tc.IDStr())
-					t.Log("\t: unexpected results:")
-
-					for _, fc := range actFCs {
-						t.Logf("\t:   %#v", fc)
-					}
-
-					t.Error("\t:", dvErr)
-				}
+				testhelper.DiffAnyVal(t, tc.IDStr(), "family colour",
+					actFCs, tc.expFCs)
 			}
 		})
 	}

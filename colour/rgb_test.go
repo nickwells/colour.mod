@@ -5,7 +5,8 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/colour.mod/v2/colourtesthelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestRGBAllowedValue(t *testing.T) {
@@ -80,70 +81,70 @@ func TestParseNDigitColour(t *testing.T) {
 			s:         "#fff",
 			re:        rgbAlt3RE,
 			mkDigits:  func(xd string) string { return xd + xd },
-			expColour: rgba{R: 0xff, G: 0xff, B: 0xff, A: 0xff},
+			expColour: White(),
 		},
 		{
 			ID:        testhelper.MkID("6-digits, white"),
 			s:         "#ffffff",
 			re:        rgbAlt6RE,
 			mkDigits:  func(xd string) string { return xd },
-			expColour: rgba{R: 0xff, G: 0xff, B: 0xff, A: 0xff},
+			expColour: White(),
 		},
 		{
 			ID:        testhelper.MkID("3-digits, black"),
 			s:         "#000",
 			re:        rgbAlt3RE,
 			mkDigits:  func(xd string) string { return xd + xd },
-			expColour: rgba{R: 0x00, G: 0x00, B: 0x00, A: 0xff},
+			expColour: Black(),
 		},
 		{
 			ID:        testhelper.MkID("6-digits, black"),
 			s:         "#000000",
 			re:        rgbAlt6RE,
 			mkDigits:  func(xd string) string { return xd },
-			expColour: rgba{R: 0x00, G: 0x00, B: 0x00, A: 0xff},
+			expColour: Black(),
 		},
 		{
 			ID:        testhelper.MkID("3-digits, red"),
 			s:         "#f00",
 			re:        rgbAlt3RE,
 			mkDigits:  func(xd string) string { return xd + xd },
-			expColour: rgba{R: 0xff, G: 0x00, B: 0x00, A: 0xff},
+			expColour: Red(),
 		},
 		{
 			ID:        testhelper.MkID("6-digits, red"),
 			s:         "#ff0000",
 			re:        rgbAlt6RE,
 			mkDigits:  func(xd string) string { return xd },
-			expColour: rgba{R: 0xff, G: 0x00, B: 0x00, A: 0xff},
+			expColour: Red(),
 		},
 		{
 			ID:        testhelper.MkID("3-digits, green"),
 			s:         "#0f0",
 			re:        rgbAlt3RE,
 			mkDigits:  func(xd string) string { return xd + xd },
-			expColour: rgba{R: 0x00, G: 0xff, B: 0x00, A: 0xff},
+			expColour: Green(),
 		},
 		{
 			ID:        testhelper.MkID("6-digits, green"),
 			s:         "#00ff00",
 			re:        rgbAlt6RE,
 			mkDigits:  func(xd string) string { return xd },
-			expColour: rgba{R: 0x00, G: 0xff, B: 0x00, A: 0xff},
+			expColour: Green(),
 		},
 		{
 			ID:        testhelper.MkID("3-digits, blue"),
 			s:         "#00f",
 			re:        rgbAlt3RE,
 			mkDigits:  func(xd string) string { return xd + xd },
-			expColour: rgba{R: 0x00, G: 0x00, B: 0xff, A: 0xff},
+			expColour: Blue(),
 		},
 		{
 			ID:        testhelper.MkID("6-digits, blue"),
 			s:         "#0000ff",
 			re:        rgbAlt6RE,
 			mkDigits:  func(xd string) string { return xd },
-			expColour: rgba{R: 0x00, G: 0x00, B: 0xff, A: 0xff},
+			expColour: Blue(),
 		},
 	}
 
@@ -153,13 +154,8 @@ func TestParseNDigitColour(t *testing.T) {
 			testhelper.CheckExpErrWithID(t, tc.IDStr(), err, tc)
 
 			if err == nil {
-				dvErr := testhelper.DiffVals(actColour, tc.expColour)
-				if dvErr != nil {
-					t.Log(tc.IDStr())
-					t.Logf("\t: expected colour: %#v", tc.expColour)
-					t.Logf("\t:   actual colour: %#v", actColour)
-					t.Errorf("\t: colours differ: %s", dvErr)
-				}
+				colourtesthelper.DiffRGBA(t, tc.IDStr(), "colour",
+					actColour, tc.expColour)
 			}
 		})
 	}
@@ -205,27 +201,27 @@ func TestParse3DigitColour(t *testing.T) {
 		{
 			ID:        testhelper.MkID("white"),
 			s:         "#fff",
-			expColour: rgba{R: 0xff, G: 0xff, B: 0xff, A: 0xff},
+			expColour: White(),
 		},
 		{
 			ID:        testhelper.MkID("black"),
 			s:         "#000",
-			expColour: rgba{R: 0x00, G: 0x00, B: 0x00, A: 0xff},
+			expColour: Black(),
 		},
 		{
 			ID:        testhelper.MkID("red"),
 			s:         "#f00",
-			expColour: rgba{R: 0xff, G: 0x00, B: 0x00, A: 0xff},
+			expColour: Red(),
 		},
 		{
 			ID:        testhelper.MkID("green"),
 			s:         "#0f0",
-			expColour: rgba{R: 0x00, G: 0xff, B: 0x00, A: 0xff},
+			expColour: Green(),
 		},
 		{
 			ID:        testhelper.MkID("blue"),
 			s:         "#00f",
-			expColour: rgba{R: 0x00, G: 0x00, B: 0xff, A: 0xff},
+			expColour: Blue(),
 		},
 		{
 			ID:        testhelper.MkID("123"),
@@ -255,13 +251,8 @@ func TestParse3DigitColour(t *testing.T) {
 			testhelper.CheckExpErrWithID(t, tc.IDStr(), err, tc)
 
 			if err == nil {
-				dvErr := testhelper.DiffVals(actColour, tc.expColour)
-				if dvErr != nil {
-					t.Log(tc.IDStr())
-					t.Logf("\t: expected colour: %#v", tc.expColour)
-					t.Logf("\t:   actual colour: %#v", actColour)
-					t.Errorf("\t: colours differ: %s", dvErr)
-				}
+				colourtesthelper.DiffRGBA(t, tc.IDStr(), "colour",
+					actColour, tc.expColour)
 			}
 		})
 	}
@@ -307,27 +298,27 @@ func TestParse6DigitColour(t *testing.T) {
 		{
 			ID:        testhelper.MkID("white"),
 			s:         "#ffffff",
-			expColour: rgba{R: 0xff, G: 0xff, B: 0xff, A: 0xff},
+			expColour: White(),
 		},
 		{
 			ID:        testhelper.MkID("black"),
 			s:         "#000000",
-			expColour: rgba{R: 0x00, G: 0x00, B: 0x00, A: 0xff},
+			expColour: Black(),
 		},
 		{
 			ID:        testhelper.MkID("red"),
 			s:         "#ff0000",
-			expColour: rgba{R: 0xff, G: 0x00, B: 0x00, A: 0xff},
+			expColour: Red(),
 		},
 		{
 			ID:        testhelper.MkID("green"),
 			s:         "#00ff00",
-			expColour: rgba{R: 0x00, G: 0xff, B: 0x00, A: 0xff},
+			expColour: Green(),
 		},
 		{
 			ID:        testhelper.MkID("blue"),
 			s:         "#0000ff",
-			expColour: rgba{R: 0x00, G: 0x00, B: 0xff, A: 0xff},
+			expColour: Blue(),
 		},
 		{
 			ID:        testhelper.MkID("123456"),
@@ -358,13 +349,8 @@ func TestParse6DigitColour(t *testing.T) {
 			testhelper.CheckExpErrWithID(t, tc.IDStr(), err, tc)
 
 			if err == nil {
-				dvErr := testhelper.DiffVals(actColour, tc.expColour)
-				if dvErr != nil {
-					t.Log(tc.IDStr())
-					t.Logf("\t: expected colour: %#v", tc.expColour)
-					t.Logf("\t:   actual colour: %#v", actColour)
-					t.Errorf("\t: colours differ: %s", dvErr)
-				}
+				colourtesthelper.DiffRGBA(t, tc.IDStr(), "colour",
+					actColour, tc.expColour)
 			}
 		})
 	}
@@ -400,13 +386,8 @@ func TestParseColourDefinition(t *testing.T) {
 			testhelper.CheckExpErr(t, err, tc)
 
 			if err == nil {
-				dvErr := testhelper.DiffVals(actColour, tc.expColour)
-				if dvErr != nil {
-					t.Log(tc.IDStr())
-					t.Logf("\t: expected colour: %#v", tc.expColour)
-					t.Logf("\t:   actual colour: %#v", actColour)
-					t.Errorf("\t: colours differ: %s", dvErr)
-				}
+				colourtesthelper.DiffRGBA(t, tc.IDStr(), "colour",
+					actColour, tc.expColour)
 			}
 		})
 	}

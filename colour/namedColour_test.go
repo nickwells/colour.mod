@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestColoursMatchingByRegexp(t *testing.T) {
@@ -56,17 +56,8 @@ func TestColoursMatchingByRegexp(t *testing.T) {
 			testhelper.CheckExpErr(t, err, tc)
 
 			if err == nil {
-				dvErr := testhelper.DiffVals(ncs, tc.namedColours)
-				if dvErr != nil {
-					t.Log(tc.IDStr())
-					t.Log("\t: bad NamedColours list:")
-
-					for _, nc := range ncs {
-						t.Logf("\t:    %#v", nc)
-					}
-
-					t.Error("\t: differences:", dvErr)
-				}
+				testhelper.DiffAnyVal(t, tc.IDStr(), "named colours",
+					ncs, tc.namedColours)
 			}
 		})
 	}
@@ -129,17 +120,8 @@ func TestColoursMatchingByFunc(t *testing.T) {
 			testhelper.CheckExpErr(t, err, tc)
 
 			if err == nil {
-				dvErr := testhelper.DiffVals(ncs, tc.namedColours)
-				if dvErr != nil {
-					t.Log(tc.IDStr())
-					t.Log("\t: bad NamedColours list:")
-
-					for _, nc := range ncs {
-						t.Logf("\t:    %#v", nc)
-					}
-
-					t.Error("\t: differences:", dvErr)
-				}
+				testhelper.DiffAnyVal(t, tc.IDStr(), "named colours",
+					ncs, tc.namedColours)
 			}
 		})
 	}
@@ -399,13 +381,8 @@ func TestParseNamedColour(t *testing.T) {
 			testhelper.CheckExpErr(t, err, tc)
 
 			if err == nil {
-				dvErr := testhelper.DiffVals(nc, tc.expNC)
-				if dvErr != nil {
-					t.Log("ParseNamedColour failure")
-					t.Logf("\t: expected: %#v", tc.expNC)
-					t.Logf("\t:   actual: %#v", nc)
-					t.Error("\t: unexpected NamedColour")
-				}
+				testhelper.DiffAnyVal(t, tc.IDStr(), "named colour",
+					nc, tc.expNC)
 			}
 		})
 	}

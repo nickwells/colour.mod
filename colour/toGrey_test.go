@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/nickwells/colour.mod/v2/colourtesthelper"
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestToGrey(t *testing.T) {
