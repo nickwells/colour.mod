@@ -17,6 +17,46 @@ const (
 	colourNameAllowedValue   = "a colour name"
 )
 
+// Black returns a black RGBA value
+func Black() color.RGBA {
+	return color.RGBA{A: 0xff}
+}
+
+// White returns a white RGBA value
+func White() color.RGBA {
+	return color.RGBA{R: 0xff, G: 0xff, B: 0xff, A: 0xff}
+}
+
+// Red returns a red RGBA value
+func Red() color.RGBA {
+	return color.RGBA{R: 0xff, A: 0xff}
+}
+
+// Green returns a green RGBA value
+func Green() color.RGBA {
+	return color.RGBA{G: 0xff, A: 0xff}
+}
+
+// Blue returns a blue RGBA value
+func Blue() color.RGBA {
+	return color.RGBA{B: 0xff, A: 0xff}
+}
+
+// Cyan returns a cyan RGBA value
+func Cyan() color.RGBA {
+	return color.RGBA{G: 0xff, B: 0xff, A: 0xff}
+}
+
+// Magenta returns a magenta RGBA value
+func Magenta() color.RGBA {
+	return color.RGBA{R: 0xff, B: 0xff, A: 0xff}
+}
+
+// Yellow returns a yellow RGBA value
+func Yellow() color.RGBA {
+	return color.RGBA{R: 0xff, G: 0xff, A: 0xff}
+}
+
 // NamedColourAllowedValues returns a string describing the values which can
 // be parsed into a named colour.
 func NamedColourAllowedValues(fl Families) string {
